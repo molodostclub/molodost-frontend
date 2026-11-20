@@ -65,7 +65,7 @@ export const TripsItems: FC<Props> = ({ trips, listClassName, carouselClassName 
 				);
 
 				return slug ? (
-					<Link key={id} href={`/puteshestvia/${slug}`} prefetch={false}>
+					<Link key={id} href={`/ru/puteshestvia/${slug}`} prefetch={false}>
 						{content}
 					</Link>
 				) : (

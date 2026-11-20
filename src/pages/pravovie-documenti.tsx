@@ -7,7 +7,7 @@ export default function ChtoMyEdim() {
       <PageMeta title="Правовые документы" />
       <InnerPageHeader />
       <PageCover src="/images/main-cover2.webp" />
-      <Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Реквизиты' }]} />
+      <Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Реквизиты' }]} />
       <LegalDocuments />
       <Footer />
     </>

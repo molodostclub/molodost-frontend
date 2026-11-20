@@ -9,9 +9,9 @@ export default function Avtoprokat() {
       <PageCover src="/images/baza/blagodat.webp" />
       <Breadcrumb
         items={[
-          { label: 'Главная', href: '/' },
-          { label: 'Экосистема Алтай', href: '/nasha-ekosistema' },
-          { label: 'Молодость в Манжероке', href: '/manjerok' },
+          { label: 'Главная', href: '/ru' },
+          { label: 'Экосистема Алтай', href: '/ru/nasha-ekosistema' },
+          { label: 'Молодость в Манжероке', href: '/ru/manjerok' },
           { label: 'Банный комплекс' },
         ]}
       />

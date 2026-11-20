@@ -1,7 +1,7 @@
 export const LINKS = [
   {
     label: 'реквизиты',
-    href: '/pravovie-documenti',
+    href: '/ru/pravovie-documenti',
   },
   // {
   //   label: 'Реквизиты',

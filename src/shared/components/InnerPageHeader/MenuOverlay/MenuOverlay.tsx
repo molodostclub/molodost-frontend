@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 import { SmallLogo } from '@uikit';
+import { LocaleSwitch } from '@shared/components/LocaleSwitch';
+import { barePathname } from '@shared/localePath';
 import { useIsFirstRender } from '@shared/hooks';
 import { APP_ROUTES, MenuItem } from './MenuOverlay.constants';
 import * as styles from './MenuOverlay.css';
@@ -11,9 +13,11 @@ import * as styles from './MenuOverlay.css';
 type Props = {
 	opened: boolean;
 	onClose(): void;
+	routes?: MenuItem[];
+	homeHref?: string;
 };
 
-export const MenuOverlay: FC<Props> = ({ opened, onClose }) => {
+export const MenuOverlay: FC<Props> = ({ opened, onClose, routes = APP_ROUTES, homeHref = '/ru' }) => {
 	const isFirstRender = useIsFirstRender();
 	const router = useRouter();
 	const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -59,14 +63,9 @@ export const MenuOverlay: FC<Props> = ({ opened, onClose }) => {
 		}
 	};
 
-	const isCurrentPage = (href: string) => {
-		const sharpPos = href.indexOf('#');
-		if (sharpPos > 0) {
-			const url = href.slice(0, sharpPos);
-			return url === router.pathname;
-		}
-		return href === router.pathname;
-	};
+	const currentPath = barePathname(router.asPath);
+
+	const isCurrentPage = (href: string) => barePathname(href) === currentPath;
 
 	const toggleMenu = (id: string) => {
 		setOpenMenu((prev) => (prev === id ? null : id)); // Закрывает предыдущее и открывает новое подменю
@@ -87,15 +86,16 @@ export const MenuOverlay: FC<Props> = ({ opened, onClose }) => {
 			<div className={overlay}>
 				<div className={styles.content}>
 					<div className={styles.header}>
-						<Link href="/">
+						<Link href={homeHref}>
 							<SmallLogo color="white" />
 						</Link>
+						<LocaleSwitch tone="menu" />
 						<button type="button" onClick={onClose} className={styles.cross} />
 					</div>
 
 					<nav className={styles.menu}>
 						<ul className={styles.menuList}>
-							{APP_ROUTES.map((item) => (
+							{routes.map((item) => (
 								<Fragment key={item.label}>
 									<li className={styles.menuItem}>
 										{item.subItems ? (
@@ -106,7 +106,6 @@ export const MenuOverlay: FC<Props> = ({ opened, onClose }) => {
 													className={cx(styles.menuLabel, styles.menuButton)}
 													onClick={() => toggleMenu(item.label)}
 													aria-expanded={openMenu === item.label}
-													aria-label={openMenu === item.label ? 'Свернуть подменю' : 'Развернуть подменю'}
 												>
 													<span>{item.label}</span>
 													{openMenu === item.label ? (

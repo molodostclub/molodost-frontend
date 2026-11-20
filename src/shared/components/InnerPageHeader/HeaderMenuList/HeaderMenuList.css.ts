@@ -22,6 +22,11 @@ export const headerMenu = style([
 //   },
 // })
 
+export const headerMenuWrap = style({
+  flexWrap: 'wrap',
+  rowGap: 8,
+});
+
 export const menuLink = style([
   {
     whiteSpace: 'nowrap',
@@ -47,3 +52,8 @@ export const menuLink = style([
     color: vars.color.white,
   }),
 ]);
+
+export const menuLinkWrap = style({
+  whiteSpace: 'normal',
+  maxWidth: 220,
+});

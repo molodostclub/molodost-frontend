@@ -2,6 +2,7 @@ import Head from 'next/head';
 import Image from 'next/image';
 import { FC } from 'react';
 
+import { HEADER_MENU_LIST } from '@shared/components/InnerPageHeader/HeaderMenuList/HeaderMenuList.constants';
 import { MobileHeaderMenu } from '@shared/components/InnerPageHeader/MobileHeaderMenu';
 import { isPrebuiltStaticImage } from '@utils';
 import * as styles from './PageCover.css';
@@ -21,6 +22,9 @@ type Props = {
 	mobileMenu?: boolean;
 	priority?: boolean;
 	sizes?: string;
+	menuItems?: readonly (typeof HEADER_MENU_LIST)[number][];
+	menuLinkClassName?: string;
+	wrapMenuLinks?: boolean;
 };
 
 function resolveMobileSrc(src: string | null | undefined, mobileSrc?: string | null) {
@@ -38,6 +42,9 @@ export const PageCover: FC<Props> = ({
 	mobileMenu = true,
 	priority = true,
 	sizes = '(max-width: 768px) 100vw, (max-width: 1920px) 90vw, 1920px',
+	menuItems,
+	menuLinkClassName,
+	wrapMenuLinks,
 }) => {
 	const skipOptimization = unoptimized || isPrebuiltStaticImage(src);
 	const resolvedMobileSrc = resolveMobileSrc(src, mobileSrc);
@@ -115,7 +122,9 @@ export const PageCover: FC<Props> = ({
 				<div className={styles.cover} />
 			)}
 
-			{mobileMenu && <MobileHeaderMenu />}
+			{mobileMenu && (
+				<MobileHeaderMenu items={menuItems} linkClassName={menuLinkClassName} wrapLinks={wrapMenuLinks} />
+			)}
 		</div>
 	);
 };

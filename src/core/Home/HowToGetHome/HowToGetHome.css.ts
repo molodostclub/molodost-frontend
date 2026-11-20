@@ -125,6 +125,27 @@ export const cardButton = style({
   },
 });
 
+export const cardButtonsEqual = style([
+  { flexDirection: 'column' },
+  tablet({ flexDirection: 'row' }),
+]);
+
+export const cardButtonEqual = style([
+  {
+    flex: '0 0 auto',
+    width: '100%',
+    height: 50,
+  },
+  tablet({
+    flex: 1,
+    width: 'auto',
+  }),
+]);
+
+export const cardButtonPhone = style({
+  whiteSpace: 'nowrap',
+});
+
 export const btnMain = style({
   fontFamily: vars.font.CeraCondensedCYBold,
   fontSize: 23,

@@ -17,7 +17,7 @@ export const HowToGet: FC = () => {
 					</div>
 					<div className={styles.column}>
 						<p className={styles.accentText}>Если вы&nbsp;планируете все&nbsp;до&nbsp;мелочей</p>
-						<Link href="/anketa" className={styles.ctaBtn}>
+						<Link href="/ru/anketa" className={styles.ctaBtn}>
 							Анкета
 						</Link>
 					</div>

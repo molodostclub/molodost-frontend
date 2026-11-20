@@ -263,7 +263,7 @@ export const Mars: FC<Props> = ({ inHouse, individual }) => {
 					<div className={cn(styles.foodItem)}>
 						<Description>Наши двери всегда открыты для гостей и&nbsp;путешественников, независимо от&nbsp;того, отправляются они в&nbsp;путь в&nbsp;одиночку, с&nbsp;семьей, с&nbsp;друзьями или в&nbsp;составе группы.</Description>
 						<Description className={cn(indent.tablet_mt_5, indent.mt_4)}>
-							<a className={cn(styles.attentionRed)} href="/kak-my-puteshevstvuem#scrollto=avtoprokat" target="_blank">
+							<a className={cn(styles.attentionRed)} href="/ru/kak-my-puteshevstvuem#scrollto=avtoprokat" target="_blank">
 								АРЕНДОВАТЬ АВТОМОБИЛЬ
 							</a>{' '}
 							и&nbsp;добраться до&nbsp;нашего Приюта самостоятельно.

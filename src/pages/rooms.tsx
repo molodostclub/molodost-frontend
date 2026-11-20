@@ -11,7 +11,7 @@ export default function GdeZhivem(pageProps: Props) {
 			<PageMeta title="Где живем?" />
 			<InnerPageHeader />
 			<PageCover src="/images/gde-zhivem-cover.webp" />
-			<Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Где мы живём' }]} />
+			<Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Где мы живём' }]} />
 			<WhereWeLive {...pageProps} />
 			<Footer />
 		</>

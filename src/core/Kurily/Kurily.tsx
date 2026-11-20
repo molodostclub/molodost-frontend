@@ -116,7 +116,7 @@ export const Kurily: FC = () => {
 				</div>
 
 				{/* CTA: URL пока нет у заказчика — вернуть Link на /nashi-kontakty или актуальный адрес
-				<Link href="/nashi-kontakty" className={styles.ctaButton} prefetch={false}>
+				<Link href="/ru/nashi-kontakty" className={styles.ctaButton} prefetch={false}>
 					Нас тут ещё нет, но есть наши партнёры и друзья
 				</Link>
 				*/}

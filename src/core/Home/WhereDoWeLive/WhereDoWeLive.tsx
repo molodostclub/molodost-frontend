@@ -19,7 +19,7 @@ export const WhereDoWeLive: FC<Props> = ({ houses }) => {
     <>
       <div className={styles.container.default}>
         <div className={styles.content}>
-          <SectionHeading linkTo="/rooms">Где живём?</SectionHeading>
+          <SectionHeading linkTo="/ru/rooms">Где живём?</SectionHeading>
           <div className={styles.descriptionWrapper}>
             <Description>
               Все дома перестроены по индивидуальному
@@ -57,7 +57,7 @@ export const WhereDoWeLive: FC<Props> = ({ houses }) => {
           <div className={styles.subheadingWrapper.bottom}>
             <span className={styles.subheading}>
               Чтобы забронировать проживание в Молодости перейдите{' '}
-              <Link href="/rooms" className={styles.link}>
+              <Link href="/ru/rooms" className={styles.link}>
                 по ссылке
               </Link>{' '}
               или свяжитесь с нами по телефону

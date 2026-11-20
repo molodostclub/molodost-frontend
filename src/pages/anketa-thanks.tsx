@@ -9,8 +9,8 @@ export default function AnketaThanksPage() {
       <PageCover src="/images/main-cover2.webp" />
       <Breadcrumb
         items={[
-          { label: 'Главная', href: '/' },
-          { label: 'Анкета', href: '/anketa' },
+          { label: 'Главная', href: '/ru' },
+          { label: 'Анкета', href: '/ru/anketa' },
           { label: 'Спасибо!' },
         ]}
       />

@@ -72,6 +72,15 @@ export const headerMenu = style([
   }),
 ]);
 
+export const headerActions = style([
+  indentTop,
+  {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 16,
+  },
+]);
+
 export const button = style({
   border: 'none',
   cursor: 'pointer',

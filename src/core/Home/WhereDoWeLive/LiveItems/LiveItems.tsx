@@ -19,7 +19,7 @@ export const LiveItems: FC<Props> = ({ houses }) => {
         const src = house.pictures[0] ? resolveCmsPath(house.pictures[0]) : null;
 
         return (
-          <Link href="/rooms" key={house.id} className={styles.item}>
+          <Link href="/ru/rooms" key={house.id} className={styles.item}>
             <div className={styles.itemImageWrapper}>
               {!!src && (
                 <Image

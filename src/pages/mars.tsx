@@ -38,7 +38,7 @@ export default function MarsPage(pageProps: Props) {
 			<PageMeta title="Приют на марсе" />
 			<InnerPageHeader />
 			<PageCover src="/images/mars/main.webp" />
-			<Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Марс' }]} />
+			<Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Марс' }]} />
 			<PageContainer>
 				<Mars {...pageProps} />
 				<Postscriptum />

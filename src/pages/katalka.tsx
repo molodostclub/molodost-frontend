@@ -8,7 +8,7 @@ export default function AdultsPage() {
       <PageMeta title="Каталка" />
       <InnerPageHeader /> 
       <PageCover src="/images/katalka/main_2026.jpg" />
-      <Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Каталка' }]} />
+      <Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Каталка' }]} />
       <Katalka />
       <Footer />
     </>

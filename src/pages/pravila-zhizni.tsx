@@ -7,7 +7,7 @@ export default function PravilaKolivinga() {
       <PageMeta title="Правила жизни" />
       <InnerPageHeader />
       <PageCover src="/images/pravila-zhizni/pravila_main.webp" />
-      <Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Правила жизни' }]} />
+      <Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Правила жизни' }]} />
       <PravilaZhizni />
       <Footer />
     </>

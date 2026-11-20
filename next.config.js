@@ -50,7 +50,7 @@ const nextConfig = {
 
   async redirects() {
     return [
-      { source: '/nash-altay', destination: '/manjerok', permanent: true },
+      { source: '/nash-altay', destination: '/ru/manjerok', permanent: true },
     ];
   },
 

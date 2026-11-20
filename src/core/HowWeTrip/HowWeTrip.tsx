@@ -61,7 +61,7 @@ export const HowWeTrip: FC<Props> = ({ trips: { allDay, notAllDay }, variant, in
 									<div className={styles.manjerokTravelHeroRow}>
 										<h2 className={styles.manjerokTravelHeroTitle}>КАК МЫ ПУТЕШЕСТВУЕМ</h2>
 										<Link
-											href="/kak-my-puteshevstvuem"
+											href="/ru/kak-my-puteshevstvuem"
 											className={styles.manjerokTravelHeroMoreLink}
 											prefetch={false}
 										>

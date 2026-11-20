@@ -9,8 +9,8 @@ export default function PravovieDocumentiBaikal() {
       <PageCover src="/images/baikal/requisits.webp" />
       <Breadcrumb
         items={[
-          { label: 'Главная', href: '/' },
-          { label: 'Молодость на Байкале', href: '/baikal' },
+          { label: 'Главная', href: '/ru' },
+          { label: 'Молодость на Байкале', href: '/ru/baikal' },
           { label: 'Реквизиты' },
         ]}
       />

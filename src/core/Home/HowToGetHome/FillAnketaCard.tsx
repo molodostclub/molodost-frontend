@@ -13,11 +13,11 @@ export const FillAnketaCard: FC = () => {
         варианты, которые подходят именно вам.
       </p>
       <div className={styles.cardButtons}>
-        <Link href="/anketa" className={styles.cardButton} prefetch={false}>
+        <Link href="/ru/anketa" className={styles.cardButton} prefetch={false}>
           <span className={styles.btnMain}>АНКЕТА</span>
           <span className={styles.btnSub}>АЛТАЙ</span>
         </Link>
-        <Link href="/anketa-baikal" className={styles.cardButton} prefetch={false}>
+        <Link href="/ru/anketa-baikal" className={styles.cardButton} prefetch={false}>
           <span className={styles.btnMain}>АНКЕТА</span>
           <span className={styles.btnSub}>БАЙКАЛ</span>
         </Link>

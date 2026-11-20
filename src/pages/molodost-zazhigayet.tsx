@@ -7,7 +7,7 @@ export default function MolodostZazhigayet() {
       <PageMeta title="Молодость зажигает" />
       <InnerPageHeader />
       <PageCover src="/images/home/molodost-zazhigaet.webp" />
-      <Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Молодость зажигает' }]} />
+      <Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Молодость зажигает' }]} />
       <YouthIgnites />
       <Footer />
     </>

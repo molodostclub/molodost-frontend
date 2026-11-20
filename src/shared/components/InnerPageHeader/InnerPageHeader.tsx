@@ -2,8 +2,11 @@ import { FC, useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import cn from 'classnames';
 
+import { LocaleSwitch } from '@shared/components/LocaleSwitch';
 import { MenuOverlay } from './MenuOverlay';
 import { HeaderMenuList } from './HeaderMenuList';
+import { HEADER_MENU_LIST } from './HeaderMenuList/HeaderMenuList.constants';
+import { APP_ROUTES, MenuItem } from './MenuOverlay/MenuOverlay.constants';
 import * as styles from './InnerPageHeader.css';
 import Link from 'next/link';
 
@@ -13,9 +16,23 @@ const lines = Array.from({ length: 3 }).map((_, i) => (
 
 type Props = {
   isMainPage?: boolean;
+  homeHref?: string;
+  logoAlt?: string;
+  menu?: readonly (typeof HEADER_MENU_LIST)[number][];
+  menuLinkClassName?: string;
+  wrapMenuLinks?: boolean;
+  overlayRoutes?: MenuItem[];
 };
 
-export const InnerPageHeader: FC<Props> = ({ isMainPage = false }) => {
+export const InnerPageHeader: FC<Props> = ({
+  isMainPage = false,
+  homeHref = '/ru',
+  logoAlt = 'Молодость на Алтае',
+  menu,
+  menuLinkClassName,
+  wrapMenuLinks,
+  overlayRoutes = APP_ROUTES,
+}) => {
   const [opened, setOpened] = useState(false);
 
   useEffect(() => {
@@ -38,41 +55,44 @@ export const InnerPageHeader: FC<Props> = ({ isMainPage = false }) => {
     <>
       <header className={styles.header}>
         <div className={styles.container}>
-          <Link href="/" className={styles.smallLogoWrapper}>
+          <Link href={homeHref} className={styles.smallLogoWrapper}>
             <Image
               width={175}
               height={150}
-              alt="Молодость на Алтае"
+              alt={logoAlt}
               src="/icons/logo-dark.svg"
             />
           </Link>
 
           <div className={styles.headerLeftWrapper}>
-            <Link href="/" className={styles.logoWrapper}>
+            <Link href={homeHref} className={styles.logoWrapper}>
               <Image
                 width={168}
                 height={146}
-                alt="Молодость на Алтае"
+                alt={logoAlt}
                 src="/icons/logo-white-clean.svg"
                 className={styles.logoIcon}
               />
             </Link>
 
             <div className={cn(styles.headerMenu, styles.indentTop)} >
-              <HeaderMenuList />
+              <HeaderMenuList items={menu} linkClassName={menuLinkClassName} wrapLinks={wrapMenuLinks} />
             </div>
           </div>
 
-          <button
-            type="button"
-            aria-label="Open menu button"
-            onClick={handleOpen}
-            className={cn(styles.button, styles.indentTop)}
-          >
-            {lines}
-          </button>
+          <div className={styles.headerActions}>
+            <LocaleSwitch />
+            <button
+              type="button"
+              aria-label="Open menu button"
+              onClick={handleOpen}
+              className={styles.button}
+            >
+              {lines}
+            </button>
+          </div>
         </div>
-        <MenuOverlay opened={opened} onClose={handleClose} />
+        <MenuOverlay opened={opened} onClose={handleClose} routes={overlayRoutes} homeHref={homeHref} />
       </header>
     </>
   );

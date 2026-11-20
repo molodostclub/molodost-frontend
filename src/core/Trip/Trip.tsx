@@ -49,7 +49,7 @@ export const Trip: FC<{ trip: TripModel }> = ({ trip }) => {
 			</div>
 
 			<div className={styles.backLink}>
-				<BrandLink linkTo="/kak-my-puteshevstvuem" direction="left">
+				<BrandLink linkTo="/ru/kak-my-puteshevstvuem" direction="left">
 					Все путешествия
 				</BrandLink>
 			</div>

@@ -13,8 +13,8 @@ export default function ChtoMyEdim() {
       />
       <Breadcrumb
         items={[
-          { label: 'Главная', href: '/' },
-          { label: 'Экосистема Алтай', href: '/nasha-ekosistema' },
+          { label: 'Главная', href: '/ru' },
+          { label: 'Экосистема Алтай', href: '/ru/nasha-ekosistema' },
           { label: 'Что мы едим и пьем' },
         ]}
       />

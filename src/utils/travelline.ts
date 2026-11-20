@@ -9,8 +9,18 @@ export const SEARCH_FORM_BUTTON_SELECTOR = '.tl-search-form-button';
 /** Pages where the floating TravelLine widget must not load or appear. */
 export const TRAVELLINE_WIDGET_EXCLUDED_PATHS = ['/baikal', '/mars'] as const;
 
+function barePathname(pathname: string): string {
+	const path = pathname.split('?')[0].split('#')[0];
+	if (path === '/ru' || path === '/en') return '/';
+	if (path.startsWith('/ru/')) return path.slice(3);
+	if (path.startsWith('/en/')) return path.slice(3);
+	return path;
+}
+
 export function isTravellineWidgetExcludedPath(pathname: string): boolean {
-	return (TRAVELLINE_WIDGET_EXCLUDED_PATHS as readonly string[]).includes(pathname);
+	const path = pathname.split('?')[0].split('#')[0];
+	if (path === '/en' || path.startsWith('/en/')) return true;
+	return (TRAVELLINE_WIDGET_EXCLUDED_PATHS as readonly string[]).includes(barePathname(path));
 }
 
 export function hideTravellineSearchFormButton(): void {
@@ -24,7 +34,7 @@ export function hideTravellineSearchFormButton(): void {
 export function syncTravellineWidgetVisibility(pathname: string): void {
 	const root = document.documentElement;
 	const hidden = isTravellineWidgetExcludedPath(pathname);
-	const bookingPage = pathname === '/booking';
+	const bookingPage = barePathname(pathname) === '/booking';
 
 	root.classList.toggle('travelline-widget-hidden', hidden);
 	root.classList.toggle('travelline-booking-page', bookingPage);
@@ -44,8 +54,9 @@ const LOADER_HOSTS = ['ru-ibe.tlintegration.ru', 'ibe.tlintegration.ru', 'ibe.tl
  */
 export const TRAVELLINE_ENTRY_WIDGET_BOOTSTRAP = `(function(w){
 	var excluded=${JSON.stringify([...TRAVELLINE_WIDGET_EXCLUDED_PATHS])};
-	var p=w.location.pathname;
-	if(excluded.indexOf(p)!==-1){
+	var raw=w.location.pathname;
+	var p=raw.indexOf("/ru/")===0?raw.slice(3):(raw==="/ru"?"/":raw);
+	if(excluded.indexOf(p)!==-1||raw==="/en"||raw.indexOf("/en/")===0){
 		var s=w.document.createElement("style");
 		s.textContent="${SEARCH_FORM_BUTTON_SELECTOR}{display:none!important}";
 		w.document.head.appendChild(s);

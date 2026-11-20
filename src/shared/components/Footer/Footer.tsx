@@ -12,22 +12,22 @@ const tel = trimTel(phoneNumber);
 const email = 'reservation@clubmolodost.ru';
 
 const NAV_LINKS = [
-	{ label: 'АЛТАЙ', href: '/nasha-ekosistema' },
-	{ label: 'БАЙКАЛ', href: '/baikal' },
-	{ label: 'КУРИЛЫ', href: '/kurily' },
+	{ label: 'АЛТАЙ', href: '/ru/nasha-ekosistema' },
+	{ label: 'БАЙКАЛ', href: '/ru/baikal' },
+	{ label: 'КУРИЛЫ', href: '/ru/kurily' },
 ];
 
 const CENTER_LINKS = [
-	{ label: 'ПРАВИЛА ЖИЗНИ', href: '/pravila-zhizni', bold: false },
-	{ label: 'НАШ ФЕСТИВАЛЬ', href: '/nash-festival', bold: true },
-	{ label: 'КОНТАКТЫ', href: '/nashi-kontakty', bold: false },
+	{ label: 'ПРАВИЛА ЖИЗНИ', href: '/ru/pravila-zhizni', bold: false },
+	{ label: 'НАШ ФЕСТИВАЛЬ', href: '/ru/nash-festival', bold: true },
+	{ label: 'КОНТАКТЫ', href: '/ru/nashi-kontakty', bold: false },
 ];
 
 /** Центральные ссылки для варианта Байкал — «Контакты» ведут на общую страницу контактов */
 const CENTER_LINKS_BAIKAL = [
-	{ label: 'ПРАВИЛА ЖИЗНИ', href: '/pravila-zhizni', bold: false },
-	{ label: 'НАШ ФЕСТИВАЛЬ', href: '/nash-festival', bold: true },
-	{ label: 'КОНТАКТЫ', href: '/nashi-kontakty', bold: false },
+	{ label: 'ПРАВИЛА ЖИЗНИ', href: '/ru/pravila-zhizni', bold: false },
+	{ label: 'НАШ ФЕСТИВАЛЬ', href: '/ru/nash-festival', bold: true },
+	{ label: 'КОНТАКТЫ', href: '/ru/nashi-kontakty', bold: false },
 ];
 
 const ADDRESS_DEFAULT =
@@ -51,40 +51,61 @@ const LEGAL_LINKS_LEFT = [
 /** Right column of legal links (per Figma) */
 const LEGAL_LINKS_RIGHT = [
 	{ label: 'Заявление на возврат', href: '/docs/return-blank.pdf' },
-	{ label: 'Реквизиты', href: '/pravovie-documenti' },
+	{ label: 'Реквизиты', href: '/ru/pravovie-documenti' },
 	{ label: 'Реестровые записи объектов', href: '/docs/reestr-molodost.pdf' },
 ];
 
 const LEGAL_LINKS_RIGHT_BAIKAL = [
 	{ label: 'Заявление на возврат', href: '/docs/return-blank.pdf' },
-	{ label: 'Реквизиты', href: '/pravovie-documenti-baikal' },
+	{ label: 'Реквизиты', href: '/ru/pravovie-documenti-baikal' },
 	{ label: 'Реестровые записи объектов', href: '/docs/reestr-molodost.pdf' },
 ];
 
+type FooterLink = { label: string; href: string; bold?: boolean };
+
 type Props = {
 	variant?: 'default' | 'baikal';
+	navLinks?: { label: string; href: string }[];
+	centerLinks?: FooterLink[];
+	address?: string;
+	disclaimer?: string;
+	email?: string;
+	phoneDisplay?: string;
+	phoneNumber?: string;
+	showLegal?: boolean;
 };
 
-export const Footer: FC<Props> = ({ variant = 'default' }) => {
+export const Footer: FC<Props> = ({
+	variant = 'default',
+	navLinks,
+	centerLinks: centerLinksOverride,
+	address: addressOverride,
+	disclaimer = '*цены не являются публичной офертой',
+	email: emailOverride,
+	phoneDisplay: phoneDisplayOverride,
+	phoneNumber: phoneNumberOverride,
+	showLegal = true,
+}) => {
 	const isBaikal = variant === 'baikal';
-	const centerLinks = isBaikal ? CENTER_LINKS_BAIKAL : CENTER_LINKS;
-	const address = isBaikal ? ADDRESS_BAIKAL : ADDRESS_DEFAULT;
-	const footerEmail = isBaikal ? emailBaikal : email;
-	const footerPhoneDisplay = isBaikal ? phoneDisplayBaikal : phoneDisplay;
-	const footerTel = isBaikal ? telBaikal : tel;
+	const centerLinks = centerLinksOverride ?? (isBaikal ? CENTER_LINKS_BAIKAL : CENTER_LINKS);
+	const address = addressOverride ?? (isBaikal ? ADDRESS_BAIKAL : ADDRESS_DEFAULT);
+	const footerEmail = emailOverride ?? (isBaikal ? emailBaikal : email);
+	const footerPhoneDisplay = phoneDisplayOverride ?? (isBaikal ? phoneDisplayBaikal : phoneDisplay);
+	const footerTel = phoneNumberOverride ? trimTel(phoneNumberOverride) : isBaikal ? telBaikal : tel;
 	const legalRight = isBaikal ? LEGAL_LINKS_RIGHT_BAIKAL : LEGAL_LINKS_RIGHT;
+	const navigation = navLinks ?? NAV_LINKS;
 
 	return (
 		<footer className={styles.footer}>
 			<div className={styles.inner}>
 				<div className={styles.navColumn}>
-					{NAV_LINKS.map((link) => (
+					{navigation.map((link) => (
 						<Link key={link.href} href={link.href} className={styles.navLink} prefetch={false}>
 							{link.label}
 						</Link>
 					))}
 					<p className={styles.addressText}>{address}</p>
-					<p className={styles.addressText}>*цены не являются публичной офертой</p>
+					<p className={styles.addressText}>{disclaimer}</p>
 				</div>
 
 				<div className={styles.centerColumn}>
@@ -121,7 +142,7 @@ export const Footer: FC<Props> = ({ variant = 'default' }) => {
 							<span className={styles.phoneLink}>{footerPhoneDisplay}</span>
 						</a>
 
-						<div className={styles.legalRow}>
+						{showLegal ? <div className={styles.legalRow}>
 							<div className={styles.legalColumnLeft}>
 								{LEGAL_LINKS_LEFT.map((link) => (
 									<a
@@ -149,7 +170,7 @@ export const Footer: FC<Props> = ({ variant = 'default' }) => {
 									</a>
 								))}
 							</div>
-						</div>
+						</div> : null}
 					</div>
 
 					<div className={styles.socialIcons}>

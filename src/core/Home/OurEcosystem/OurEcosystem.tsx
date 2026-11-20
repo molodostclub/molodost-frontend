@@ -7,7 +7,7 @@ export const OurEcosystem = () => {
       <InfoCard
         image="/images/ecosystem/ecosystem-new.webp"
         title="Наша экосистема"
-        linkTo="/nasha-ekosistema"
+        linkTo="/ru/nasha-ekosistema"
       />
     </div>
   );

@@ -7,7 +7,7 @@ export default function KakPopast() {
       <PageMeta title="Как к нам попасть" />
       <InnerPageHeader />
       <PageCover src="/images/kak-popast/tourbase.webp" />
-      <Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Как к нам попасть' }]} />
+      <Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Как к нам попасть' }]} />
       <HowToGet />
       <Footer />
     </>

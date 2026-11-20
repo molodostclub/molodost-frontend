@@ -17,7 +17,7 @@ export default function NashaEkosistema({ ecosystem }: Props) {
 			<PageMeta title="Наша экосистема" />
 			<InnerPageHeader />
 			<PageCover src="/images/ecosystem/ecosystem-new.webp" />
-			<Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Экосистема Алтай' }]} />
+			<Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Экосистема Алтай' }]} />
 			{entries.length > 0 ? <OurEcosystem ecosystemEntries={entries} /> : <p style={{ padding: '2rem' }}>⛔️ Раздел временно недоступен</p>}
 			<Footer />
 		</>

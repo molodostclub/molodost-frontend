@@ -38,7 +38,7 @@ export default function Baikal(pageProps: Props) {
 			<PageMeta title="Молодость на Байкале" />
 			<InnerPageHeader />
 			<PageCover src="/images/baikal/main.webp" />
-			<Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Байкал' }]} />
+			<Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Байкал' }]} />
 			<PageContainer>
 				<BaikalPage {...pageProps} />
 			</PageContainer>

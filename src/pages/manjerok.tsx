@@ -11,7 +11,7 @@ export default function ManjerokPage({ individual, inHouse, luxiping, trips }: P
 			<PageMeta title="Молодость в Манжероке" />
 			<InnerPageHeader />
 			<PageCover src="/images/main-cover2.webp" />
-			<Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Экосистема Алтай', href: '/nasha-ekosistema' }, { label: 'Молодость в Манжероке' }]} />
+			<Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Экосистема Алтай', href: '/ru/nasha-ekosistema' }, { label: 'Молодость в Манжероке' }]} />
 			<Manjerok houses={{ individual, inHouse, luxiping }} trips={trips} />
 			<Footer />
 		</>

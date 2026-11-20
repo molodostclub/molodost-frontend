@@ -5,7 +5,7 @@ import cn from 'classnames';
 import * as styles from './PravilaZhizni.css';
 import Link from 'next/link';
 
-const ListIco: FC = () => (
+export const ListIco: FC = () => (
 	<div className={styles.listIco}>
 		<svg width="62" height="39" viewBox="0 0 62 39" fill="none" xmlns="http://www.w3.org/2000/svg">
 			<path

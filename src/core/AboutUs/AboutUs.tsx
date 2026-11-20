@@ -27,10 +27,10 @@ export const AboutUs: FC = () => {
 	return (
 		<div className={styles.content}>
 			<div className={styles.navButtons}>
-				<Link href="/pravila-zhizni" className={styles.navButton} prefetch={false}>
+				<Link href="/ru/pravila-zhizni" className={styles.navButton} prefetch={false}>
 					ПРАВИЛА ЖИЗНИ
 				</Link>
-				<Link href="/pro-nas-govoryat" className={styles.navButton} prefetch={false}>
+				<Link href="/ru/pro-nas-govoryat" className={styles.navButton} prefetch={false}>
 					О НАС ГОВОРЯТ
 				</Link>
 			</div>

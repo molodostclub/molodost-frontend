@@ -42,7 +42,7 @@ export default function Home({ trips }: Props) {
 			<PageMeta title="Как мы путешествуем" />
 			<InnerPageHeader />
 			<PageCover src="/images/how-we-trip-cover.webp" />
-			<Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Как мы путешествуем' }]} />
+			<Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Как мы путешествуем' }]} />
 			<HowWeTrip trips={trips} />
 			<TravelBureau />
 			<MovingPricing />

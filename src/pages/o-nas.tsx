@@ -8,7 +8,7 @@ export default function AboutPage() {
 			<InnerPageHeader />
 			<PageCover src="/images/o-nas.webp" />
 			<Breadcrumb
-				items={[{ label: 'Главная', href: '/' }, { label: 'О нас' }]}
+				items={[{ label: 'Главная', href: '/ru' }, { label: 'О нас' }]}
 			/>
 			<AboutUs />
 			<Footer />

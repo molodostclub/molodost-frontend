@@ -9,7 +9,7 @@ export default function AnketaBaikal() {
       <PageCover src="/images/anketa/large.webp" />
       <Breadcrumb
         items={[
-          { label: 'Главная', href: '/' },
+          { label: 'Главная', href: '/ru' },
           { label: 'Анкета Байкал' },
         ]}
       />

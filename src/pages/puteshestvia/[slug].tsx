@@ -15,7 +15,7 @@ export default function TripPage({ trip }: { trip: TripModel }) {
 			<PageMeta title={trip.title} />
 			<InnerPageHeader />
 			<PageCover src={coverUrl} unoptimized />
-			<Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Как мы путешествуем', href: '/kak-my-puteshevstvuem' }, { label: trip.title }]} />
+			<Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Как мы путешествуем', href: '/ru/kak-my-puteshevstvuem' }, { label: trip.title }]} />
 			<Trip trip={trip} />
 			<Footer />
 		</>

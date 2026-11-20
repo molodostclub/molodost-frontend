@@ -17,10 +17,10 @@ export const OurEcosystem: FC<Props> = ({ ecosystemEntries }) => {
 		<div className={styles.content}>
 			<div className={styles.navButtonsWrapper}>
 				<div className={styles.navButtons}>
-					<Link href="/manjerok" className={styles.navButton} prefetch={false}>
+					<Link href="/ru/manjerok" className={styles.navButton} prefetch={false}>
 						МОЛОДОСТЬ В&nbsp;МАНЖЕРОКЕ
 					</Link>
-					<Link href="/mars" className={styles.navButton} prefetch={false}>
+					<Link href="/ru/mars" className={styles.navButton} prefetch={false}>
 						ПРИЮТ НА МАРСЕ
 					</Link>
 				</div>

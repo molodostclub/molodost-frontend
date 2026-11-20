@@ -27,7 +27,7 @@ type Props = HousesSplit;
 
 const photos = ['/images/baikal/photo1.webp', '/images/baikal/photo2.webp', '/images/baikal/photo3.webp', '/images/baikal/photo4.webp', '/images/baikal/photo5.webp', '/images/baikal/photo6.webp', '/images/baikal/photo7.webp', '/images/baikal/photo8.webp'];
 
-export const GallerySlider = () => {
+export const GallerySlider = ({ imageAlt }: { imageAlt?: string } = {}) => {
 	const prevRef = useRef<HTMLDivElement>(null);
 	const nextRef = useRef<HTMLDivElement>(null);
 	const paginationRef = useRef<HTMLDivElement>(null);
@@ -52,7 +52,7 @@ export const GallerySlider = () => {
 			<Swiper modules={[Navigation, Pagination]} onSwiper={setSwiperInstance} loop spaceBetween={30} slidesPerView={1} className={styles.mySwiper}>
 				{photos.map((src, i) => (
 					<SwiperSlide key={i} className={styles.mySwiperSlide}>
-						<PrebuiltImage src={src} alt={`Фото ${i + 1}`} width={1200} height={800} className={styles.slideImage} loading="lazy" />
+						<PrebuiltImage src={src} alt={imageAlt ?? `Фото ${i + 1}`} width={1200} height={800} className={styles.slideImage} loading="lazy" />
 					</SwiperSlide>
 				))}
 			</Swiper>
@@ -385,7 +385,7 @@ export const BaikalPage: FC<Props> = ({ inHouse, individual, luxiping }) => {
 				</p>
 				<div className={cn(styles.border, indent.tablet_mt_8, indent.mt_8)}>&nbsp;</div>
 				<div className={styles.finalBlockLinks}>
-					<Link href="/pravovie-documenti-baikal" className={styles.finalBlockLink} prefetch={false}>
+					<Link href="/ru/pravovie-documenti-baikal" className={styles.finalBlockLink} prefetch={false}>
 						<span>НАШИ</span>
 						<span>РЕКВИЗИТЫ</span>
 					</Link>

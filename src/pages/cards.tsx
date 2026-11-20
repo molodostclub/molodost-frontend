@@ -25,7 +25,7 @@ export default function CardsPage({ ecosystem }: { ecosystem: EcosystemModel }) 
 					image={cover ? resolveCmsPath(cover) : ''}
 					title={title}
 					key={id}
-					linkTo={pagePath ? pagePath : tripSlug ? `/puteshestvia/${tripSlug}` : undefined}
+					linkTo={pagePath ? pagePath : tripSlug ? `/ru/puteshestvia/${tripSlug}` : undefined}
 				/>
 			))}
 		</>

@@ -7,7 +7,7 @@ export default function NashFestival() {
       <PageMeta title="Наш Фестиваль" />
       <InnerPageHeader />
       <PageCover src="/images/festival/beginning.webp" />
-      <Breadcrumb items={[{ label: 'Главная', href: '/' }, { label: 'Наш Фестиваль' }]} />
+      <Breadcrumb items={[{ label: 'Главная', href: '/ru' }, { label: 'Наш Фестиваль' }]} />
       <Festival />
       <Footer />
     </>

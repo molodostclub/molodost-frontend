@@ -16,7 +16,7 @@ export const WhatWeEat: FC<Props> = ({
 			image="/images/what-we-eat-card.webp"
 			title={title}
 			text={text}
-			linkTo="/chto-my-edim"
+			linkTo="/ru/chto-my-edim"
 		/>
 
 );

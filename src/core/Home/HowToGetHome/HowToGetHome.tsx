@@ -12,9 +12,9 @@ export const HowToGetHome: FC = () => {
         в&nbsp;других местах. Мы&nbsp;работаем в&nbsp;режиме{' '}
         <span className={styles.accentText}>&laquo;открытого клуба для своих&raquo;</span>,
         поэтому бронирований на&nbsp;сайте у&nbsp;нас нет, и&nbsp;для того, чтобы запланировать поездку,{' '}
-        <Link href="/nashi-kontakty" className={styles.accentLink} prefetch={false}>напишите нам</Link>{' '}
+        <Link href="/ru/nashi-kontakty" className={styles.accentLink} prefetch={false}>напишите нам</Link>{' '}
         или{' '}
-        <Link href="/anketa" className={styles.accentLink} prefetch={false}>заполните анкету</Link>
+        <Link href="/ru/anketa" className={styles.accentLink} prefetch={false}>заполните анкету</Link>
       </p>
 
       <div className={styles.cardsRow}>

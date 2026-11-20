@@ -4,10 +4,16 @@ import Image from 'next/image';
 import { OUR_BASE_ITEMS } from './BaseItems.constants';
 import * as styles from './BaseItems.css';
 
-export const BaseItems: FC = () => {
+type Item = (typeof OUR_BASE_ITEMS)[number];
+
+type Props = {
+  items?: readonly Item[];
+};
+
+export const BaseItems: FC<Props> = ({ items = OUR_BASE_ITEMS }) => {
   return (
     <>
-      {OUR_BASE_ITEMS.map((item) => {
+      {items.map((item) => {
         return (
           <div key={item.title} className={styles.item}>
             <div className={styles.itemImageWrapper}>
