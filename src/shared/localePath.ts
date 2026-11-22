@@ -8,7 +8,14 @@ const EN_PAGES = new Set([
 	'/o-nas',
 	'/pravila-zhizni',
 	'/nashi-kontakty',
+	'/prozhivanie',
 ]);
+
+/** Same page, different slug. Keys are bare paths; values are the other locale's bare path. */
+const LOCALE_BARE: Record<string, Partial<Record<'ru' | 'en', string>>> = {
+	'/rooms': { en: '/prozhivanie' },
+	'/prozhivanie': { ru: '/rooms' },
+};
 
 export function splitAsPath(asPath: string): { pathname: string; search: string; hash: string } {
 	const hashIndex = asPath.indexOf('#');
@@ -31,11 +38,12 @@ export function barePathname(pathname: string): string {
 export function localeHref(locale: 'ru' | 'en', asPath: string): string {
 	const { pathname, search, hash } = splitAsPath(asPath);
 	const bare = barePathname(pathname);
-	if (locale === 'en' && !EN_PAGES.has(bare)) {
+	const target = LOCALE_BARE[bare]?.[locale] ?? bare;
+	if (locale === 'en' && !EN_PAGES.has(target)) {
 		return '/en';
 	}
-	const base = bare === '/' ? `/${locale}` : `/${locale}${bare}`;
-	return `${base}${search}${locale === 'en' && !EN_PAGES.has(bare) ? '' : hash}`;
+	const base = target === '/' ? `/${locale}` : `/${locale}${target}`;
+	return `${base}${search}${hash}`;
 }
 
 export function isEnglishPath(pathname: string): boolean {

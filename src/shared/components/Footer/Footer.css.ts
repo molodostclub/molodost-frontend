@@ -1,5 +1,5 @@
 import { tablet, vars } from '@/styles';
-import { style } from '@vanilla-extract/css';
+import { globalStyle, style } from '@vanilla-extract/css';
 
 export const footer = style([
 	{
@@ -9,6 +9,14 @@ export const footer = style([
 	tablet({
 		padding: '28px 40px',
 	}),
+]);
+
+/** English footer has no legal columns, so the shared 1fr / 1fr / 1.3fr grid drifts. */
+export const footerEn = style([
+	footer,
+	{
+		isolation: 'isolate',
+	},
 ]);
 
 export const inner = style([
@@ -152,6 +160,47 @@ export const rightColumn = style([
 		order: 0,
 	}),
 ]);
+
+globalStyle(`${footerEn} ${inner}`, {
+	'@media': {
+		'screen and (min-width: 768px)': {
+			maxWidth: '100%',
+			width: '100%',
+			gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)',
+			columnGap: 48,
+			alignItems: 'start',
+		},
+	},
+});
+
+globalStyle(`${footerEn} ${navColumn}`, {
+	'@media': {
+		'screen and (min-width: 768px)': {
+			justifySelf: 'start',
+			maxWidth: '100%',
+		},
+	},
+});
+
+globalStyle(`${footerEn} ${centerColumn}`, {
+	'@media': {
+		'screen and (min-width: 768px)': {
+			justifySelf: 'center',
+			width: 'auto',
+		},
+	},
+});
+
+globalStyle(`${footerEn} ${rightColumn}`, {
+	'@media': {
+		'screen and (min-width: 768px)': {
+			justifySelf: 'end',
+			width: 'auto',
+			minWidth: 0,
+			justifyContent: 'flex-end',
+		},
+	},
+});
 
 /** Email + phone + legal links stacked; social icons sit to the right of this whole block */
 export const rightContent = style([

@@ -1,6 +1,9 @@
 import { FC } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import useEmblaCarousel from 'embla-carousel-react';
+
+import { accentLink } from '@core/Home/HowToGetHome/HowToGetHome.css';
 
 import { BaseItems } from '@core/Home/OurBase/BaseItems';
 import { useIsTablet } from '@shared/hooks';
@@ -119,6 +122,11 @@ export const EnManjerok: FC = () => {
 					You stay in wooden houses with all the essential amenities. It is peaceful, easy to breathe and feels
 					much like a country home — only instead of being near a big city, you wake up to views of the Katun
 					River and rocky hills.
+				</p>
+				<p className={styles.stayPageLink}>
+					<Link href="/en/prozhivanie" className={accentLink} prefetch={false}>
+						WHERE WE LIVE?
+					</Link>
 				</p>
 			</section>
 		</div>

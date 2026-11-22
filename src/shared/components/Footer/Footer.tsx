@@ -96,7 +96,7 @@ export const Footer: FC<Props> = ({
 	const navigation = navLinks ?? NAV_LINKS;
 
 	return (
-		<footer className={styles.footer}>
+		<footer className={showLegal ? styles.footer : styles.footerEn}>
 			<div className={styles.inner}>
 				<div className={styles.navColumn}>
 					{navigation.map((link) => (

@@ -20,8 +20,7 @@ export const EnContacts: FC = () => (
 			</Description>
 			<Description>
 				We prefer to speak to people directly. We can arrange a call at a time that suits you and tell you more about
-				Molodost, Altai and Lake Baikal. If you would rather start with a form, we will send you the relevant
-				questionnaire.
+				Molodost, Altai and Lake Baikal.
 			</Description>
 		</div>
 		<div className={styles.buttonsRow}>

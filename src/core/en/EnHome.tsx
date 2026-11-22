@@ -22,8 +22,7 @@ const Join: FC = () => (
 			like-minded people, so bookings are not made directly on the website. To plan your trip, simply{' '}
 			<Link href="/en/nashi-kontakty" className={joinStyles.accentLink} prefetch={false}>
 				get in touch with us
-			</Link>{' '}
-			or fill in a short questionnaire.
+			</Link>.
 		</p>
 		<div className={joinStyles.cardsRow}>
 			<div className={joinStyles.card}>
