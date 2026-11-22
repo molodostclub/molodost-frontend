@@ -164,8 +164,11 @@ export const rightColumn = style([
 globalStyle(`${footerEn} ${inner}`, {
 	'@media': {
 		'screen and (min-width: 768px)': {
-			maxWidth: '100%',
+			/* Same 900px centered box as the Russian footer; only the columns differ. */
+			maxWidth: 900,
 			width: '100%',
+			marginLeft: 'auto',
+			marginRight: 'auto',
 			gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)',
 			columnGap: 48,
 			alignItems: 'start',
