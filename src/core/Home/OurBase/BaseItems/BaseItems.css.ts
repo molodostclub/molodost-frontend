@@ -56,3 +56,15 @@ export const itemDescription = style([
     maxWidth: 'none',
   }),
 ]);
+
+export const itemMore = style({
+  marginTop: 12,
+  fontFamily: vars.font.CeraCompactCYRegular,
+  fontSize: 13,
+  lineHeight: '14px',
+  color: vars.color.brand,
+  textDecoration: 'none',
+  ':hover': {
+    opacity: 0.8,
+  },
+});

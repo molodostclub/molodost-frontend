@@ -234,27 +234,6 @@ export const Mars: FC<Props> = ({ inHouse, individual }) => {
 				<Description className={cn(indent.tablet_mt_5, indent.mt_4, styles.attentionRed, styles.attention)}>ПУТЕШЕСТВИЕ ЗАНИМАЕТ ОТ&nbsp;3-Х ДНЕЙ И&nbsp;2-Х НОЧЕЙ.</Description>
 			</div>
 			<div className={cn(styles.blockContainer, indent.tablet_mt_16, indent.mt_14)}>
-				<SectionHeading>Билет на&nbsp;Марс</SectionHeading>
-				<div className={cn(styles.bilet, indent.tablet_mt_6, indent.mt_4)}>
-					<div className={cn(styles.biletPrice)}>
-						<span className={cn(styles.attentionRed, styles.attention)}>{formatPriceWithSign(110_000)}</span>
-						<span>за машину</span>
-					</div>
-					<p className={cn(styles.biletPriceDescription, indent.mt_3)}>до&nbsp;3&nbsp;пассажиров,{/* в&nbsp;стоимость*/} входит трансфер, сопровождение следопытом и&nbsp;бензин.</p>
-				</div>
-				<Description className={cn(indent.tablet_mt_6, indent.mt_4)}>Точная цена билета рассчитывается индивидуально и&nbsp;может значительно увеличиваться в&nbsp;зависимости от&nbsp;количества участников поездки и&nbsp;конкретных пожеланий.</Description>
-			</div>
-			<div className={cn(styles.blockContainer, indent.tablet_mt_16, indent.mt_6)}>
-				<div className={cn(styles.border, indent.mb_8)}>&nbsp;</div>
-				<SectionHeading>
-					Чтобы купить &laquo;Билет на&nbsp;Марс&raquo;, пишите на&nbsp;единый номер турклуба &laquo;Молодость&raquo;{' '}
-					<a className={cn(styles.attentionRed)} href="https://wa.me/+79647002112" target="_blank">
-						+7&nbsp;(964)&nbsp;700-21-12
-					</a>
-				</SectionHeading>
-				<div className={cn(styles.border, indent.tablet_mt_8, indent.mt_6)}>&nbsp;</div>
-			</div>
-			<div className={cn(styles.blockContainer, indent.tablet_mt_16, indent.mt_14)}>
 				<SectionHeading>КАК К НАМ ПОПАСТЬ САМОСТОЯТЕЛЬНО?</SectionHeading>
 				<FlexContainer gap={30} flexDirection="columnReverse" desktopFlexDirection="row" desktopJustifyContent="between" desktopGap={20} className={cn(indent.tablet_mt_10, indent.mt_6)}>
 					<div className={cn(styles.imageWrapper)}>

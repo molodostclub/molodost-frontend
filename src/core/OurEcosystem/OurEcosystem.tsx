@@ -48,7 +48,15 @@ export const OurEcosystem: FC<Props> = ({ ecosystemEntries }) => {
 				</p>
 			</div>
 			<div className={styles.mapImageWrap}>
-				<Image src="/images/ecosystem/map.webp" alt="" width={740} height={400} className={styles.mapImage} unoptimized />
+				<Image src="/images/ecosystem/map-ru.webp" alt="Карта экосистемы «Молодость» на Алтае" width={1480} height={1074} className={styles.mapImage} unoptimized />
+			</div>
+			<div className={styles.introBlock}>
+				<p className={styles.paragraph}>
+					<span className={styles.bold}>Манжерок</span>&nbsp;&mdash; Республика Алтай, Майминский район, Р-256 Чуйский тракт, 460-й километр, 6
+				</p>
+				<p className={styles.paragraph}>
+					<span className={styles.bold}>Марс</span>&nbsp;&mdash; ул. Джумаканова, 28А, село Тобелер
+				</p>
 			</div>
 			<ul className={styles.list}>
 				{ecosystemEntries.map((ecosystemEntry) => {

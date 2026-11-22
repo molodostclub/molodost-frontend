@@ -87,37 +87,6 @@ export const HouseOnMars: FC = () => {
 				<div className={cn(styles.border, indent.mb_6, indent.tablet_mb_13)}></div>
 			</div>
 			<div className={cn(indent.tablet_mt_15, indent.mt_6)}>
-				<SectionHeading>Билет на марс</SectionHeading>
-				<FlexContainer gap={20} flexDirection="column" desktopFlexDirection="row" className={cn(indent.mt_6, indent.tablet_mt_8)}>
-					<div className={styles.halfWidthInTablet}>
-						<Description colorBrand bold uppercase>
-							От&nbsp;108&nbsp;000&nbsp;₽ за машину.
-						</Description>
-						<Description sizeSmallOnDesktop className={indent.mt_2}>
-							до 3 пассажиров, сопровождение следопытом и заправка.
-							<br />
-							<br />
-							<span style={{ color: '#929292' }}>* в&nbsp;стоимость не&nbsp;входит пребывание на&nbsp;культурной турбазе &laquo;Молодость&raquo; в&nbsp;центре республики.</span>
-						</Description>
-					</div>
-					{/* <div className={styles.halfWidthInTablet}>
-						<Description colorBrand bold uppercase>
-							От&nbsp;123&nbsp;456&nbsp;₽
-						</Description>
-						<Description sizeSmallOnDesktop className={indent.mt_2}>
-							рублей на&nbsp;двоих
-							<br />
-							<br />
-							<span style={{ color: '#929292' }}>В стоимость входит: проживание, питание, трансфер, сопровождение следопытом, поездка в степь</span>
-						</Description>
-					</div> */}
-				</FlexContainer>
-				<br />
-				<br />
-				<Description>Точная цена билета рассчитывается индивидуально и&nbsp;может значительно увеличиваться в&nbsp;зависимости от&nbsp;количества участников поездки и&nbsp;конкретных пожеланий.</Description>
-			</div>
-
-			<div className={cn(indent.tablet_mt_15, indent.mt_6)}>
 				<SectionHeading>ПРОЖИВАНИЕ</SectionHeading>
 				<FlexContainer flexWrap="wrap" gap={20} justifyContent="between" className={cn(indent.mt_3, indent.tablet_mt_4)}>
 					<div className={styles.priceItem}>
@@ -172,15 +141,6 @@ export const HouseOnMars: FC = () => {
 					услугу, пойдут на&nbsp;реализацию образовательных и&nbsp;экологических проектов на&nbsp;Алтае. Если вам это не&nbsp;подходит, то&nbsp;мы&nbsp;не&nbsp;будем вам это считать.
 				</Description>
 			</div>
-
-			<div className={cn(styles.border, indent.mt_6, indent.tablet_mt_13, indent.mb_6, indent.tablet_mb_8)}></div>
-			<SectionHeading>Чтобы купить &laquo;Билет на Марс&raquo; пишите на&nbsp;единый номер турклуба &laquo;Молодость&raquo;</SectionHeading>
-			<SectionHeading color="brand">
-				<a href="tel:+79647002112" style={{ color: 'inherit' }}>
-					+7&nbsp;(964)&nbsp;700 21&nbsp;12
-				</a>
-			</SectionHeading>
-			<div className={cn(styles.border, indent.mb_6, indent.tablet_mb_13, indent.mt_6, indent.tablet_mt_8)}></div>
 
 			<div className={cn(indent.tablet_mt_15, indent.mt_6)}>
 				<InfoCard image="/images/house-on-mars/image-7.webp" title="Худрук «Молодости» Алексей Карахан:" shade={false} smallTitle smallHeight />

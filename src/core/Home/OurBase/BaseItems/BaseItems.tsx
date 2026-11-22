@@ -1,13 +1,12 @@
 import { FC } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
-import { OUR_BASE_ITEMS } from './BaseItems.constants';
+import { BaseSpaceItem, OUR_BASE_ITEMS } from './BaseItems.constants';
 import * as styles from './BaseItems.css';
 
-type Item = (typeof OUR_BASE_ITEMS)[number];
-
 type Props = {
-  items?: readonly Item[];
+  items?: readonly BaseSpaceItem[];
 };
 
 export const BaseItems: FC<Props> = ({ items = OUR_BASE_ITEMS }) => {
@@ -21,6 +20,11 @@ export const BaseItems: FC<Props> = ({ items = OUR_BASE_ITEMS }) => {
             </div>
             <span className={styles.itemTitle}>{item.title}</span>
             <p className={styles.itemDescription}>{item.description}</p>
+            {item.href ? (
+              <Link href={item.href} className={styles.itemMore} prefetch={false}>
+                Подробнее
+              </Link>
+            ) : null}
           </div>
         );
       })}

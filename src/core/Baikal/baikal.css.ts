@@ -2,6 +2,11 @@ import { style } from '@vanilla-extract/css';
 import { globalStyle } from '@vanilla-extract/css';
 import { tablet, vars } from '@styles';
 
+/** Отступ якоря, чтобы заголовок не уезжал под шапку */
+export const sectionAnchor = style({
+	scrollMarginTop: 96,
+});
+
 export const halfWidthInTablet = style([{ width: '100%' }, tablet({ width: '50%' })]);
 
 export const imageWrapper = style([{ borderRadius: 15, maxWidth: 'calc(100vw - 60px)' }, tablet({ borderRadius: 25 })]);
@@ -275,7 +280,7 @@ export const flatsTitle = style([
 	}),
 ]);
 
-/** Приписка под «в гэрах»: префикс бренд + основной текст чёрный, Cera uppercase */
+/** Приписка под «в гэрах»: префикс бренд + основной текст обычным регистром */
 export const gersNoteLine = style([
 	{
 		margin: 0,
@@ -286,7 +291,6 @@ export const gersNoteLine = style([
 		fontWeight: 400,
 		fontSize: 16,
 		lineHeight: 1.35,
-		textTransform: 'uppercase',
 		color: vars.color.black,
 	},
 	tablet({

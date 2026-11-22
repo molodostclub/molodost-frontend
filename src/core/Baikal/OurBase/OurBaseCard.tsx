@@ -6,7 +6,7 @@ import * as styles from './OurBaseCard.css';
 
 type Props = OurBaseCardData;
 
-export const OurBaseCard: FC<Props> = ({ imageSrc, imageAlt, title, description }) => {
+export const OurBaseCard: FC<Props> = ({ imageSrc, imageAlt, title, description, href }) => {
 	const paragraphs = description.split(/\n\n+/).filter(Boolean);
 
 	return (
@@ -21,7 +21,15 @@ export const OurBaseCard: FC<Props> = ({ imageSrc, imageAlt, title, description 
 					loading="lazy"
 				/>
 			</div>
-			<h3 className={styles.title}>{title}</h3>
+			<h3 className={styles.title}>
+				{href ? (
+					<a href={href} className={styles.titleLink}>
+						{title}
+					</a>
+				) : (
+					title
+				)}
+			</h3>
 			<div className={styles.descriptionBlock}>
 				{paragraphs.map((p, i) => (
 					<p key={i} className={styles.descriptionParagraph}>

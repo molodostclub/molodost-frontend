@@ -15,9 +15,7 @@ export const OurBaseSection: FC = () => (
 			пляжный курорт&nbsp;— это не просто турбаза, это экосистема для перезагрузки, где каждую ночь{' '}
 			<span className={styles.accent}>вы засыпаете под шум байкальской волны</span>, оставаясь в зоне абсолютного бытового
 			уюта. Наше главное правило:{' '}
-			<span className={styles.accent}>план на завтра вы узнаете завтра.</span> Будет ли это прогулка на лодке до Ольхона,
-			заезды на джипах по бездорожью или ленивый день на песчаных дюнах&nbsp;—{' '}
-			<span className={styles.accent}>решать стихии и настроению.</span>
+			<span className={styles.accent}>план на завтра вы узнаете завтра.</span>
 		</p>
 		<div className={styles.grid}>
 			{OUR_BASE_CARDS.map((item) => (

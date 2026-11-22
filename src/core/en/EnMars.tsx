@@ -2,12 +2,20 @@ import { FC } from 'react';
 import Image from 'next/image';
 import cn from 'classnames';
 
+import housesData from '@/content/houses.json';
 import { Container, Description, FlexContainer, PageHeading, SectionHeading } from '@uikit';
 import { Video } from '@/shared/components/Video';
 import { indent } from '@/styles';
+import type { HouseModel } from '@shared/types';
 import * as styles from '@core/Mars/mars.css';
 
 import { EnStayCard } from './EnStayCard';
+
+const houses = housesData as HouseModel[];
+
+function picturesFor(id: number): string[] {
+	return houses.find((house) => house.id === id)?.pictures ?? [];
+}
 
 const RETREAT = [
 	['The Office House', 'a shared space to relax, eat and watch films on a big screen.'],
@@ -23,40 +31,22 @@ const STAYS = [
 	{
 		title: 'Wonderful Bedroom',
 		text: '20 m², for 1–2 guests, with views of the steppe.',
-		pictures: [
-			'/cms/houses/zamechatelnaya-spalnya-1.webp',
-			'/cms/houses/zamechatelnaya-spalnya-2.webp',
-			'/cms/houses/zamechatelnaya-spalnya-3.webp',
-		],
+		houseId: 18,
 	},
 	{
 		title: 'Good Bedroom',
 		text: '12 m², for 1–2 guests, a small, cosy room without steppe views.',
-		pictures: [
-			'/cms/houses/horoshaya-spalnya-1-2.webp',
-			'/cms/houses/horoshaya-spalnya-2-2.webp',
-			'/cms/houses/horoshaya-spalnya-3-2.webp',
-		],
+		houseId: 21,
 	},
 	{
 		title: 'The Babylon Tiger’s Den',
 		text: '24 m², for 1–2 guests, a large room with a stove in a separate building.',
-		pictures: [
-			'/cms/houses/logovo-vavilonskogo-tigra-1.webp',
-			'/cms/houses/logovo-vavilonskogo-tigra-2.webp',
-			'/cms/houses/logovo-vavilonskogo-tigra-3.webp',
-			'/cms/houses/logovo-vavilonskogo-tigra-4.webp',
-		],
+		houseId: 19,
 	},
 	{
 		title: 'The Cell',
 		text: '24 m², for 1–2 guests, a spacious standalone room with a terrace and steppe views.',
-		pictures: [
-			'/cms/houses/kel-ya-1.webp',
-			'/cms/houses/kel-ya-2.webp',
-			'/cms/houses/kel-ya-3.webp',
-			'/cms/houses/kel-ya-4.webp',
-		],
+		houseId: 20,
 	},
 ];
 
@@ -178,7 +168,12 @@ export const EnMars: FC = () => (
 			<SectionHeading>Accommodation</SectionHeading>
 			<div className={styles.housingBlock}>
 				{STAYS.map((stay) => (
-					<EnStayCard key={stay.title} {...stay} />
+					<EnStayCard
+						key={stay.title}
+						title={stay.title}
+						text={stay.text}
+						pictures={picturesFor(stay.houseId)}
+					/>
 				))}
 			</div>
 		</div>

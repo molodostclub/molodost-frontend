@@ -163,6 +163,13 @@ export const ourBaseDescription = style({
 	color: vars.color.black,
 });
 
+export const ourBaseAddress = style([
+	ourBaseDescription,
+	{
+		marginTop: 16,
+	},
+]);
+
 export const stayPageLink = style([
 	ourBaseDescription,
 	{

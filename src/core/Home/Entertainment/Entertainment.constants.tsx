@@ -38,5 +38,5 @@ export const ENTERTAINMENT_DATA = [
   },
 ];
 
-/** Индексы карточек для страницы Manjerok: баня, зож, дети, молодость зажигает */
-export const ENTERTAINMENT_MANJEROK_INDICES = [2, 3, 4, 5];
+/** Нижний блок Manjerok: «Молодость зажигает», затем «Дети». Баня и ЗОЖ ушли в ссылки верхних карточек. */
+export const ENTERTAINMENT_MANJEROK_INDICES = [5, 4];

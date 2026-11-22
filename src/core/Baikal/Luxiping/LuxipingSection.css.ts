@@ -15,7 +15,6 @@ export const intro = style([
 		fontWeight: 400,
 		fontSize: 14,
 		lineHeight: 1.35,
-		textTransform: 'uppercase',
 		color: vars.color.black,
 	},
 	tablet({

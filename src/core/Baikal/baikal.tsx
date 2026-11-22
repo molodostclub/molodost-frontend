@@ -102,9 +102,11 @@ export const BaikalPage: FC<Props> = ({ inHouse, individual, luxiping }) => {
 
 				<div className={cn(styles.card)}>
 					<p className={styles.cardTitle}>
-						<span className={styles.cardTitleAccented}>Координаты:</span>&nbsp;52.902,&nbsp;108.152
+						<span className={styles.cardTitleAccented}>Адрес</span>
 					</p>
-					<p className={styles.cardDescription}>(местность Пески, Особая экономическая зона туристскорекреационного типа Байкальская гавань, Прибайкальский район, Республика Бурятия).</p>
+					<p className={styles.cardDescription}>
+						«Молодость» на&nbsp;Байкале&nbsp;— 52.902, 108.152, местность Пески, Особая экономическая зона туристско-рекреационного типа Байкальская гавань, Прибайкальский район, Республика Бурятия
+					</p>
 				</div>
 			</FlexContainer>
 			<div className={cn(styles.imageWrapper, indent.tablet_mt_10, indent.mt_6)}>
@@ -144,7 +146,7 @@ export const BaikalPage: FC<Props> = ({ inHouse, individual, luxiping }) => {
 				</div>
 				</div>
 			</div>
-			<div className={cn(styles.block825Outer, indent.tablet_mt_16, indent.mt_14)}>
+			<div id="dom-priemov" className={cn(styles.sectionAnchor, styles.block825Outer, indent.tablet_mt_16, indent.mt_14)}>
 				<div className={styles.blockContainer825}>
 				<WhatWeEatBaikal />
 				<div className={cn(indent.tablet_mt_10, indent.mt_8)}>
@@ -188,7 +190,7 @@ export const BaikalPage: FC<Props> = ({ inHouse, individual, luxiping }) => {
 				</div>
 			</div>
 
-			<div className={cn(styles.block825Outer, indent.tablet_mt_16, indent.mt_14)}>
+			<div id="banya" className={cn(styles.sectionAnchor, styles.block825Outer, indent.tablet_mt_16, indent.mt_14)}>
 				<div className={cn(styles.blockContainer825)}>
 				<h2 className={styles.blagodatHeading}>БАННЫЙ КОМПЛЕКС &laquo;БЛАГОДАТЪ&raquo;</h2>
 				<Description>
@@ -238,7 +240,7 @@ export const BaikalPage: FC<Props> = ({ inHouse, individual, luxiping }) => {
 				</div>
 			</div> */}
 
-			<div className={cn(styles.block825Outer, indent.tablet_mt_12, indent.mt_12)}>
+			<div id="srub-dekabristov" className={cn(styles.sectionAnchor, styles.block825Outer, indent.tablet_mt_12, indent.mt_12)}>
 				<div className={styles.blockContainer825}>
 					<h2 className={styles.dekabristsHeading}>СРУБ ДЕКАБРИСТОВ</h2>
 					<div className={cn(styles.dekabristsRow, indent.mt_6)}>
@@ -282,7 +284,7 @@ export const BaikalPage: FC<Props> = ({ inHouse, individual, luxiping }) => {
 				</div>
 			</div>
 
-			<div className={cn(styles.block825Outer, indent.tablet_mt_12, indent.mt_12)}>
+			<div id="dom-zvuka" className={cn(styles.sectionAnchor, styles.block825Outer, indent.tablet_mt_12, indent.mt_12)}>
 				<div className={styles.blockContainer825}>
 				<h2 className={styles.zvukHeading}>ДОМ ЗВУКА И&nbsp;ТИШИНЫ</h2>
 				<div className={styles.zvukTwoCol}>
@@ -311,7 +313,7 @@ export const BaikalPage: FC<Props> = ({ inHouse, individual, luxiping }) => {
 				</div>
 			</div>
 
-			<div className={cn(styles.block825Outer, indent.tablet_mt_16, indent.mt_14)}>
+			<div id="rozoviy-flamingo" className={cn(styles.sectionAnchor, styles.block825Outer, indent.tablet_mt_16, indent.mt_14)}>
 				<div className={styles.blockContainer825}>
 					<h2 className={styles.flamingoHeading}>ПЛЯЖНЫЙ КЛУБ РОЗОВЫЙ ФЛАМИНГО</h2>
 					<p className={cn(styles.flamingoDescription, indent.mt_6)}>

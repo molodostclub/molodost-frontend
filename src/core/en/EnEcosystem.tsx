@@ -2,58 +2,68 @@ import { FC } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
+import ecosystemData from '@/content/ecosystem.json';
 import { SectionHeading } from '@uikit';
 import { resolveCmsPath } from '@utils';
 import { EcosystemCard } from '@core/OurEcosystem/EcosystemCard';
+import type { EcosystemModel } from '@shared/types';
 import * as styles from '@core/OurEcosystem/OurEcosystem.css';
 
-const PLACES: { cover: string; name: string; description: string }[] = [
+const ecosystem = ecosystemData as EcosystemModel;
+
+const PLACE_COPY: { id: number; name: string; description: string }[] = [
 	{
-		cover: '/cms/ecosystem/1.webp',
+		id: 1,
 		name: 'Molodost in Manzherok',
 		description:
 			'the centre of our world, on the banks of the Katun River, 15 minutes from Gorno-Altaysk Airport. Capacity: up to 100 guests. The site has been home to a tourist lodge since 1958.',
 	},
 	{
-		cover: '/cms/ecosystem/1-2.webp',
+		id: 2,
 		name: 'A cultural courtyard in Srostki, the birthplace of Vasily Shukshin.',
 		description: 'A village setting shaped around the kind of Russian countryside we love (60 km away).',
 	},
 	{
-		cover: '/cms/ecosystem/1-3.webp',
+		id: 3,
 		name: 'The Black Khan’s Camp',
 		description:
 			'beyond the Oroktoy Bridge, in a spectacular landscape where the Katun, mountains and steppe meet. Horses roam here; their ancestors came with Genghis Khan’s companions. We host Stepniki gatherings with throat singing and the Hot Man DJ parties here (110 km away).',
 	},
 	{
-		cover: '/cms/ecosystem/we-are-altay-1.webp',
+		id: 7,
 		name: 'We Are Altay',
 		description:
 			'a glamping site run by our friends, near Mount Belukha and a place Roerich described as an entrance to Shambhala (360 km away).',
 	},
 	{
-		cover: '/cms/ecosystem/1-4.webp',
+		id: 4,
 		name: 'The Shelter on Mars',
 		description:
 			'a guesthouse in Tobeler, near the Mongolian border, 450 km from Molodost along the Chuya Highway, named by National Geographic as one of the world’s most beautiful roads.',
 	},
 	{
-		cover: '/cms/ecosystem/1-5.webp',
+		id: 5,
 		name: 'Yany V Ine',
 		description:
 			'a motel and café serving some of Altai’s finest original cuisine, where the Chuya Highway meets history. Opening soon.',
 	},
 	{
-		cover: '/cms/ecosystem/1-6.webp',
+		id: 6,
 		name: 'The Mushroom Shelter',
 		description: 'beside the Stone Mushrooms natural landmark in the Chulyshman Valley. Opening soon.',
 	},
 	{
-		cover: '/cms/ecosystem/1-7.webp',
+		id: 8,
 		name: 'The Princess Shelter',
 		description: 'a mountain refuge at 3,000 metres, near the discovery site of the legendary Ukok Princess.',
 	},
 ];
+
+const PLACES = ecosystem.entries.flatMap((entry) => {
+	const copy = PLACE_COPY.find((place) => place.id === entry.id);
+	if (!copy) return [];
+	return [{ cover: entry.cover ?? '', name: copy.name, description: copy.description }];
+});
 
 export const EnEcosystem: FC = () => (
 	<div className={styles.content}>
@@ -94,7 +104,7 @@ export const EnEcosystem: FC = () => (
 			</p>
 		</div>
 		<div className={styles.mapImageWrap}>
-			<Image src="/images/ecosystem/map.webp" alt="" width={740} height={400} className={styles.mapImage} unoptimized />
+			<Image src="/images/ecosystem/map-ru.webp" alt="" width={1480} height={1075} className={styles.mapImage} unoptimized />
 		</div>
 		<div className={styles.headingWrapper}>
 			<SectionHeading>Places in Our Ecosystem</SectionHeading>

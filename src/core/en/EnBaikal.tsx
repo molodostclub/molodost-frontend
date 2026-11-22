@@ -2,12 +2,14 @@ import { FC } from 'react';
 import Image from 'next/image';
 import cn from 'classnames';
 
+import housesData from '@/content/houses.json';
 import { Container, Description, FlexContainer, PageHeading, SectionHeading } from '@uikit';
 import { PrebuiltImage } from '@shared/components';
 import { GallerySlider } from '@/core/Baikal/baikal';
 import { OurBaseCard } from '@/core/Baikal/OurBase';
 import { WhatWeEatBaikalGrid } from '@/core/Baikal/WhatWeEatBaikal/WhatWeEatBaikalGrid';
 import { indent } from '@/styles';
+import type { HouseModel } from '@shared/types';
 import * as styles from '@/core/Baikal/baikal.css';
 import * as baseStyles from '@/core/Baikal/OurBase/OurBaseSection.css';
 import * as eatStyles from '@/core/Baikal/WhatWeEatBaikal/WhatWeEatBaikal.css';
@@ -15,6 +17,12 @@ import * as bureauStyles from '@/core/Baikal/TurburoBaikalSection/TurburoBaikalS
 
 import { EnStayCard } from './EnStayCard';
 import { EN_PHONE_DISPLAY, EN_PHONE_TEL } from './routes';
+
+const houses = housesData as HouseModel[];
+
+function picturesFor(id: number): string[] {
+	return houses.find((house) => house.id === id)?.pictures ?? [];
+}
 
 const SPACES = [
 	{
@@ -62,49 +70,27 @@ const STAYS = [
 	{
 		title: 'Forest Ger',
 		text: '40 m², for 1–2 guests, on the second line. Available as a one-room space with a double bed or a two-room layout with a double bed and a sofa bed. Listed price: RUB 60,000 for two.',
-		pictures: [
-			'/cms/houses/ger-v-lesu-1.webp',
-			'/cms/houses/ger-v-lesu-2.webp',
-			'/cms/houses/ger-v-lesu-3.webp',
-			'/cms/houses/ger-v-lesu-4.webp',
-			'/cms/houses/ger-v-lesu-5.webp',
-		],
+		houseId: 14,
 	},
 	{
 		title: 'Shore Ger',
 		text: '40 m², for 1–2 guests, on the first line. Available in one- or two-room layouts. Listed price: RUB 70,000 for two.',
-		pictures: [
-			'/cms/houses/ger-na-beregu-1.webp',
-			'/cms/houses/ger-na-beregu-2.webp',
-			'/cms/houses/ger-na-beregu-3.webp',
-			'/cms/houses/ger-na-beregu-4.webp',
-			'/cms/houses/ger-na-beregu-5.webp',
-		],
+		houseId: 15,
 	},
 	{
 		title: 'Single-Cube House',
 		text: '24 m², one room with a double bed and wardrobe. Listed price: RUB 24,000 for two.',
-		pictures: [
-			'/cms/houses/odnospalnyj-kubik-1.webp',
-			'/cms/houses/odnospalnyj-kubik-2.webp',
-			'/cms/houses/odnospalnyj-kubik-3.webp',
-			'/cms/houses/odnospalnyj-kubik-4.webp',
-		],
+		houseId: 16,
 	},
 	{
 		title: 'Double-Cube House',
 		text: '24 m², a family layout with two rooms: one double bed and two single beds. Listed price: RUB 24,000 for two.',
-		pictures: [
-			'/cms/houses/dvuspalnyj-kubik-1.webp',
-			'/cms/houses/dvuspalnyj-kubik-2.webp',
-			'/cms/houses/dvuspalnyj-kubik-3.webp',
-			'/cms/houses/dvuspalnyj-kubik-4.webp',
-		],
+		houseId: 17,
 	},
 	{
 		title: 'Luxping',
 		text: '20 m², a tent with a double bed and a private shower and toilet. Listed price: RUB 12,345 for two.',
-		pictures: ['/cms/houses/lyuksping-1.webp'],
+		houseId: 22,
 	},
 ];
 
@@ -206,7 +192,12 @@ export const EnBaikal: FC = () => (
 				<SectionHeading>Accommodation</SectionHeading>
 				<div className={styles.housingBlock}>
 					{STAYS.map((stay) => (
-						<EnStayCard key={stay.title} {...stay} />
+						<EnStayCard
+							key={stay.title}
+							title={stay.title}
+							text={stay.text}
+							pictures={picturesFor(stay.houseId)}
+						/>
 					))}
 				</div>
 				<Description className={indent.mt_6}>

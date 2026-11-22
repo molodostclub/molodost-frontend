@@ -1,4 +1,11 @@
-export const OUR_BASE_ITEMS = [
+export type BaseSpaceItem = {
+  imageSrc: string;
+  title: string;
+  description: string;
+  href?: string;
+};
+
+export const OUR_BASE_ITEMS: BaseSpaceItem[] = [
   {
     imageSrc: '/images/baza/baza-1.webp',
     title: 'Конторский дом',
@@ -45,3 +52,14 @@ export const OUR_BASE_ITEMS = [
       'Клуб «Сруб», где мы иногда танцуем как чертяки, а иногда проводим медитации и конференции.',
   },
 ];
+
+const MANJEROK_MORE_LINKS: Record<string, string> = {
+  'Довольный дракон': '/ru/chto-my-edim',
+  'Банный комплекс «БЛАГОДАТЪ»': '/ru/laboratoriya-tepla',
+  'Спортивный зал «Одиссей»': '/ru/zozh-i-zom',
+};
+
+export const MANJEROK_BASE_ITEMS: BaseSpaceItem[] = OUR_BASE_ITEMS.map((item) => {
+  const href = MANJEROK_MORE_LINKS[item.title];
+  return href ? { ...item, href } : item;
+});

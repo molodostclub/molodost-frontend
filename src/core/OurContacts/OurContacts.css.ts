@@ -16,6 +16,10 @@ export const link = style({
 	color: vars.color.brand,
 });
 
+export const addressTitle = style({
+	fontFamily: vars.font.ApercuProBold,
+});
+
 export const buttonsRow = style([
 	{
 		display: 'flex',

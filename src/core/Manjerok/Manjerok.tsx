@@ -3,9 +3,9 @@ import Image from 'next/image';
 import useEmblaCarousel from 'embla-carousel-react';
 
 import { BaseItems } from '@core/Home/OurBase/BaseItems';
+import { MANJEROK_BASE_ITEMS } from '@core/Home/OurBase/BaseItems/BaseItems.constants';
 import { Entertainment } from '@core/Home/Entertainment';
 import { HowWeTrip } from '@core/HowWeTrip';
-import { WhatWeEat } from '@core/Home/WhatWeEat';
 import { WhereDoWeLive } from '@core/Home/WhereDoWeLive';
 import { useIsTablet } from '@shared/hooks';
 import { CenteredBrandQuote } from '@shared/components';
@@ -50,6 +50,7 @@ export const Manjerok: FC<Props> = ({ houses, trips }) => {
 					<h2 className={styles.sectionTitle}>Наша база</h2>
 					<div className={styles.ourBaseWrapper}>
 						<p className={styles.ourBaseDescription}>Центром нашей экосистемы является культурная турбаза &laquo;Молодость&raquo;, которая находится всего в&nbsp;15&nbsp;минутах езды от&nbsp;аэропорта Горно-Алтайск на&nbsp;берегу реки Катуни. На&nbsp;территории турбазы расположены:</p>
+						<p className={styles.ourBaseAddress}>Республика Алтай, Майминский район, Р-256 Чуйский тракт, 460-й километр, 6</p>
 						<div className={styles.ourBaseFeatures}>
 							<div className={styles.ourBaseFeatureItem}>
 								<Image src="/icons/our-base-air.svg" alt="" width={99} height={79} />
@@ -76,13 +77,13 @@ export const Manjerok: FC<Props> = ({ houses, trips }) => {
 					{!isTablet && (
 						<div className={styles.placeListMobile} ref={emblaRef}>
 							<div className={styles.placeListContainer}>
-								<BaseItems />
+								<BaseItems items={MANJEROK_BASE_ITEMS} />
 							</div>
 						</div>
 					)}
 					{isTablet && (
 						<div className={styles.placeListTablet}>
-							<BaseItems />
+							<BaseItems items={MANJEROK_BASE_ITEMS} />
 						</div>
 					)}
 				</section>
@@ -109,7 +110,6 @@ export const Manjerok: FC<Props> = ({ houses, trips }) => {
 				<br />
 				<br />
 				<br />
-				<WhatWeEat title="что мы едим" text="Все основные продукты нам поставляют местные фермеры, в полях Кош-Агача пасутся наши собственные бараны, а в огороде, где в детстве гулял Василий Шукшин, мы выращиваем свой картофель." />
 			</div>
 
 			<div className={styles.travelBlockWrapper}>

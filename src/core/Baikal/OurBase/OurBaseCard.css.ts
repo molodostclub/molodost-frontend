@@ -49,6 +49,14 @@ export const title = style([
 	}),
 ]);
 
+export const titleLink = style({
+	color: 'inherit',
+	textDecoration: 'none',
+	':hover': {
+		opacity: 0.75,
+	},
+});
+
 export const descriptionBlock = style({
 	display: 'flex',
 	flexDirection: 'column',
