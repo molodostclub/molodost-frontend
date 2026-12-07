@@ -116,7 +116,7 @@ export const EnHome: FC = () => (
 			<section id="molodost-travel-club" className={introStyles.container}>
 				<h2 className={introStyles.heading}>Molodost Travel Club</h2>
 				<p className={introStyles.description}>
-					“Molodost Travel Club (Altai) is a unique travel project created by traveler Alexey Karakhan and his
+					Molodost Travel Club is a unique travel project created by traveler Alexey Karakhan and his
 					team. It offers an opportunity to explore some of the world’s most fascinating and marvellous places
 					while enjoying the comfort people are used to.
 				</p>
