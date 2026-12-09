@@ -95,7 +95,6 @@ export const Katalka: FC = () => {
 						5-12&nbsp;ЛЕТ <span className={styles.accentText}>+6&nbsp;000&nbsp;₽</span> В СУТКИ
 						<br />
 					</p>
-					<div className={styles.textLine}>ПЯТАЯ&nbsp;НОЧЬ В&nbsp;ПОДАРОК!</div>
 				</div>
 				<br />
 				<br />

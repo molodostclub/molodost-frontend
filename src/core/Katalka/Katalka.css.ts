@@ -401,25 +401,3 @@ export const paragraphCard = style([
     width: 500,
 	}),
 ]);
-
-export const textLine = style([
-	{
-		fontSize: 20,
-		fontFamily: vars.font.CeraCondensedCYBold,
-		textTransform: 'uppercase',
-		lineHeight: 1.2,
-		color: vars.color.white,
-		backgroundColor: vars.color.brand,
-		textAlign: 'center',
-		padding: '10px 30px',
-		borderRadius: 20,
-		position: 'absolute',
-		bottom: -40,
-		left: '80%',
-		transform: 'translateX(-50%) rotate(-8deg)',
-		width: 'max-content',
-	},
-	tablet({
-		fontSize: 32,
-	}),
-]);
